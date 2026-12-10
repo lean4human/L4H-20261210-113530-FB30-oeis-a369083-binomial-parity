@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The generating series begins with x^0 and includes the constant coefficient, as specified by OEIS OFFSET 0,3.",
+      "clause": "integer-ordinary-series",
+      "conclusion": "The coefficient sequence on the left of the conjecture is extracted from exactly the kind of series specified by IsGF.",
+      "definitions": "PowerSeries ℤ represents ℤ[[x]]. The coefficient a(n) of x^n is coeff n A, with ordinary generating series conventions.",
+      "dependencies": "The Mathlib import supplies the type PowerSeries ℤ and its standard coefficient operations.",
+      "hypotheses": "The indeterminate is formal and the coefficients are integers. The definition uses no analytic convergence condition.",
+      "nonvacuity": "The pinned generatingSeries has type PowerSeries ℤ. The pinned generating_equation supplies its admissibility.",
+      "quantifiers": "A ranges over integer formal power series. The index in the ordinary expansion ranges over all natural numbers.",
+      "scope_and_credit": "OEIS FORMULA lines 241–243 specifies the ordinary series. The integer coefficient type encodes the OEIS sequence setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X makes the degree-zero coefficient on the right zero, so the equation agrees with the stated constant term.",
+      "clause": "cleared-reflected-quadratic",
+      "conclusion": "Moving one to the left and multiplying by four yields exactly the Lean equation, retaining the minus sign on the reflected square.",
+      "definitions": "X is the formal indeterminate. The right side is X times the difference between five times the original square and the reflected square.",
+      "dependencies": "The coefficientwise inclusion ℤ[[x]] → ℚ[[x]] is injective, and four is invertible in the rational series ring.",
+      "hypotheses": "The original fraction can be read in ℚ[[x]], and the equality after clearing the denominator is imposed in ℤ[[x]].",
+      "nonvacuity": "The equality is satisfiable in integer series, as witnessed by the pinned generating_equation for generatingSeries.",
+      "quantifiers": "This is an equality of formal series for each candidate A, so it constrains the coefficients in every degree.",
+      "scope_and_credit": "The entry title line 131 and FORMULA (1.a) line 243 give this equation. The other identities accompany the same generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflection fixes degree zero and all even degrees, and changes the sign of the coefficients in odd degrees.",
+      "clause": "reflection",
+      "conclusion": "The target squares the rescaled series, preserving the parentheses and exponent of the source term A(−x)^2.",
+      "definitions": "Mathlib rescale (-1) multiplies the coefficient of degree k by (-1)^k, giving formal substitution x ↦ −x.",
+      "dependencies": "PowerSeries.rescale and its coefficient rule give the substitution semantics directly under the Mathlib import.",
+      "hypotheses": "The operation uses the scalar −1 in the integer coefficient ring and acts on the reflected copy of the series.",
+      "nonvacuity": "The reflection is defined for every integer formal series, including the witness in the existence conjunct.",
+      "quantifiers": "The reflection rule applies to every natural degree k independently of the index in the final parity claim.",
+      "scope_and_credit": "The operation comes from Hanna’s A(−x) in FORMULA (1.a) and is explained degree by degree in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X forces the constant term on the right to vanish, which fixes the degree-zero coefficient on the left.",
+      "clause": "constant-normalization",
+      "conclusion": "It fixes A(0) to one, consistently with the equation and the opening term of the OEIS example.",
+      "definitions": "For a formal series A, A(0) is its coefficient of degree zero, represented by constantCoeff A in Lean.",
+      "dependencies": "Mathlib supplies constantCoeff. The pinned generating_equation couples the normalization with the cleared equation.",
+      "hypotheses": "The definition IsGF conjoins the constant term and the equation. The constant term in the equation gives 4(A(0)−1)=0 in ℤ.",
+      "nonvacuity": "The pinned generating_equation includes this exact normalization for the explicit integer series witness.",
+      "quantifiers": "The condition holds for the existential witness and for each A to which the coefficient parity implication applies.",
+      "scope_and_credit": "Hanna’s FORMULA (1.a) fixes the constant term, and EXAMPLE line 281 shows it. The frozen README states it explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness must satisfy the entire formal equation and the fixed degree-zero coefficient, beyond any finite coefficient list.",
+      "clause": "normalized-existence",
+      "conclusion": "This conjunct certifies that an integer series giving the interpretation of the named OEIS sequence exists.",
+      "definitions": "An admissible witness is a PowerSeries ℤ satisfying both components of HannaA369083.IsGF.",
+      "dependencies": "The target uses Mathlib only, and the candidate proof cites pinned generatingSeries and generating_equation to supply the witness.",
+      "hypotheses": "The witness must meet the normalized equation inside the proposition. Existence itself is a proof obligation.",
+      "nonvacuity": "The pinned generatingSeries and generating_equation supply the required witness and give a concrete instance for the universal conjunct.",
+      "quantifiers": "The first conjunct existentially quantifies an admissible integer series, alongside the separate universal parity assertion.",
+      "scope_and_credit": "The OEIS text treats its series as defined and lists its expansion. The formalization explicitly establishes nonvacuity of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero remains in scope for each admissible series. The antecedent imposes only the defining conditions on the series.",
+      "clause": "every-normalized-series",
+      "conclusion": "All admissible series must satisfy the parity rule. Uniqueness makes this equivalent to the coefficient claim for the named series, given existence.",
+      "definitions": "Every such series in the README refers to the normalized integer solutions of the equation, which IsGF specifies.",
+      "dependencies": "The solution instantiates generating_unique with A and the two fields of IsGF, rewriting A to generatingSeries.",
+      "hypotheses": "The implication uses the constant coefficient and the cleared equation jointly. The index ranges freely over ℕ.",
+      "nonvacuity": "The existence conjunct gives an admissible series, and the pinned uniqueness statement identifies every admissible series with it.",
+      "quantifiers": "The universal conjunct binds every integer formal series A and states the conclusion under IsGF for all natural indices.",
+      "scope_and_credit": "Universal quantification accounts for every integer series matching Hanna’s definition. Upstream uniqueness connects these presentations of the same series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the normalization gives a(0)=1 and binomial(3,0)=1, so the zero index is represented on both sides.",
+      "clause": "all-index-binomial-parity",
+      "conclusion": "Equality of the two integer remainders expresses the source congruence modulo two. wishpool_solution proves the same proposition.",
+      "definitions": "Nat.choose takes the upper argument 4*n+3 and lower argument n. Its value is cast to ℤ to match the integer coefficient.",
+      "dependencies": "Mathlib supplies coeff, Nat.choose, and integer remainder. The proof identifies the witness coefficients with the upstream sequence via coeff_mk.",
+      "hypotheses": "The series satisfies IsGF. The index has its natural-number type and no additional premise.",
+      "nonvacuity": "The pinned hanna_conjecture covers every index of the constructed series, and uniqueness transfers it to any admissible series.",
+      "quantifiers": "The inner binder ranges over all n : ℕ. The source explicitly includes n ≥ 0 with no upper bound.",
+      "scope_and_credit": "Hanna poses the congruence in COMMENTS line 200. TrureTuring supplies the proof. A263133 identifies the odd binomial index set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "674b637922324b8640b8d168782d3f587ab5971c880773c275367ed945117739",
+  "repository": "lean4human/L4H-20261210-113530-FB30-oeis-a369083-binomial-parity",
+  "reviewer_operation": "site-review-OQ2swrMbaqxmWFAM6-BzM8BLSrOjr-vMNJrDUn0jCsQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry title and FORMULA (1.a) give the defining reflected quadratic equation, OFFSET and the ordinary expansion give the natural index range, and the sole COMMENTS paragraph states the all-index congruence. The frozen target makes normalization and existence explicit and quantifies over every satisfying integer series. The pinned construction and uniqueness identify that class with the series named by OEIS. The examples and cross-references accompany the same question without a separate conjecture.",
+  "source_digest": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc",
+  "target_id": "proposition"
+}
