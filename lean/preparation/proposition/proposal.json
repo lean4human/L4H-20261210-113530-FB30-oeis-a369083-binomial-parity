@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A369083, defined by",
+      "id": "integer-ordinary-series",
+      "lean_fragment": "def HannaA369083.IsGF (A : PowerSeries ℤ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equation is read over $\\mathbb{Z}[[x]]$ after clearing the denominator, as $4(A(x)-1)=x\\bigl(5A(x)^2-A(-x)^2\\bigr)$.",
+      "id": "cleared-reflected-quadratic",
+      "lean_fragment": "4 * (A - 1) = X * (5 * A ^ 2 - (rescale (-1) A) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term $A(-x)$ is obtained by multiplying the coefficient of degree $k$ by $(-1)^k$.",
+      "id": "reflection",
+      "lean_fragment": "(rescale (-1) A) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying the equation with $A(0)=1$",
+      "id": "constant-normalization",
+      "lean_fragment": "constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target includes existence of an integer series satisfying the equation with $A(0)=1$",
+      "id": "normalized-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, HannaA369083.IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "asserts the congruence for every such series.",
+      "id": "every-normalized-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ, HannaA369083.IsGF A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv \\binom{4n+3}{n}\\pmod{2}\\qquad\\text{for every }n\\ge 0.",
+      "id": "all-index-binomial-parity",
+      "lean_fragment": "∀ n : ℕ, coeff n A % 2 = (Nat.choose (4 * n + 3) n : ℤ) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2f560eaccbeb649b83a624264b3d4bfa968f37d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target explicitly requires a normalized integer series to exist and states the parity rule at every natural index for every normalized solution. The candidate proof cites the pinned construction, uniqueness, and parity theorems.",
+      "credit": "Paul D. Hanna poses the conjecture in the COMMENTS of OEIS A369083. AUTHOR dates the entry January 12, 2024. The later TrureTuring formalization is credited separately at the pinned revision.",
+      "motivation": "The parity rule identifies which coefficients of the reflected quadratic series are odd. The binomial side gives the index set cross-referenced as OEIS A263133.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A369083, defined by\n$$\nA(x)=1+\\frac{x}{4}\\bigl(5A(x)^2-A(-x)^2\\bigr).\n$$\nProve Hanna’s conjecture that\n$$\na(n)\\equiv \\binom{4n+3}{n}\\pmod{2}\\qquad\\text{for every }n\\ge 0.\n$$",
+      "title": "Hanna’s binomial parity conjecture for OEIS A369083"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确要求归一化整数系数级数存在，并对每个满足定义的级数、每个自然数下标写出同余式。拟提交解答引用上游固定版本的构造、唯一性和奇偶性定理。",
+      "credit": "Paul D. Hanna 在 OEIS A369083 的 COMMENTS 提出该猜想，AUTHOR 记录的条目日期是 2024 年 1 月 12 日。后续形式化解答单独归功于固定版本的 TrureTuring。",
+      "motivation": "该猜想用二项式系数的奇偶性识别反射二次方程所定义级数的全部奇系数。原条目交叉引用的 OEIS A263133 正是这些下标的集合。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A369083 的普通生成函数，由下式定义。\n$$\nA(x)=1+\\frac{x}{4}\\bigl(5A(x)^2-A(-x)^2\\bigr).\n$$\n证明 Hanna 的猜想，即对每个 $n\\ge 0$，都有\n$$\na(n)\\equiv \\binom{4n+3}{n}\\pmod{2}.\n$$",
+      "title": "Hanna 的 OEIS A369083 二项式系数奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113530-FB30-oeis-a369083-binomial-parity",
+  "review_scope": {
+    "boundary_cases": "OFFSET and the COMMENTS index range include zero. The constant coefficient one and binomial(3,0)=1 agree at zero, with the same natural index convention in Lean.",
+    "correspondence": {
+      "conclusion": "A normalized integer solution exists, and its coefficient in every natural degree has the same remainder modulo two as binomial(4n+3,n), for every normalized solution.",
+      "correspondence": "PowerSeries ℤ represents the ordinary series. rescale (-1), integer remainder, and Nat.choose implement reflection, congruence, and the binomial coefficient.",
+      "definitions": "Use integer formal power series with the equation in FORMULA (1.a) after clearing four. Reflection multiplies degree-k coefficients by (−1)^k.",
+      "hypotheses": "The series has constant coefficient one and satisfies the cleared equation. The index ranges over ℕ, and the indeterminate is formal.",
+      "reviewer": "site-review-OQ2swrMbaqxmWFAM6-BzM8BLSrOjr-vMNJrDUn0jCsQ",
+      "scope": "The submission registers the single COMMENTS conjecture. Existence makes the source definition nonvacuous, and the pinned uniqueness theorem identifies the series named by OEIS.",
+      "source_statement": "OEIS A369083 COMMENTS line 200 asks for the parity congruence at every n ≥ 0 for the ordinary series in FORMULA (1.a)."
+    },
+    "dependencies": "The frozen target imports Mathlib. The candidate proof pins TrureTuring and invokes generating_equation, generating_unique, and hanna_conjecture from ReflectedQuadraticQuarterParity.",
+    "domains": "The coefficients and remainders lie in ℤ, the coefficient index and binomial arguments lie in ℕ, and the binomial value is cast to ℤ before taking the remainder.",
+    "nonvacuity": "Existence is a separate conjunct. The pinned generating_equation supplies an admissible generatingSeries, so the parity implication has a concrete instance.",
+    "preparer": "site-publication-b2f560eaccbeb649b83a624264b3d4bfa968f37d",
+    "reviewer": "site-review-OQ2swrMbaqxmWFAM6-BzM8BLSrOjr-vMNJrDUn0jCsQ",
+    "source_sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc",
+    "target_digest": "72ec18a38a28cdf9c591420cfe094a2eec3dd456c723b5d2e43b712fe8c3ee6e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A369083, COMMENTS, the sole paragraph beginning “Conjecture: a(n) == binomial(4*n+3,n) (mod 2) for n >= 0”. See the entry title and FORMULA (1.a) for the defining equation, OFFSET for the initial index, and AUTHOR for the attribution and entry date.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A369083. The cited TrureTuring formalization constructs the integer series, identifies it as the unique normalized solution, and proves the congruence at every natural index.",
+    "revision": "b2f560eaccbeb649b83a624264b3d4bfa968f37d",
+    "sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc"
+  },
+  "source_digest": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc",
+  "sources": {
+    "README.md": {
+      "sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The defining series equation of OEIS A369083, with the denominator cleared. -/\ndef HannaA369083.IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧\n    4 * (A - 1) = X * (5 * A ^ 2 - (rescale (-1) A) ^ 2)\n\n/-- Hanna's binomial parity conjecture for the series of OEIS A369083. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA369083.IsGF A) ∧\n    ∀ A : PowerSeries ℤ, HannaA369083.IsGF A →\n      ∀ n : ℕ, coeff n A % 2 = (Nat.choose (4 * n + 3) n : ℤ) % 2\n",
+    "state": "preparing",
+    "target_digest": "72ec18a38a28cdf9c591420cfe094a2eec3dd456c723b5d2e43b712fe8c3ee6e"
+  },
+  "target_id": "proposition"
+}

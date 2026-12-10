@@ -24,6 +24,30 @@
           "value": "这条猜想用二项式系数 $\\binom{4n+3}{n}$ 的奇偶性刻画非线性生成函数的全部奇系数，其下标恰为 OEIS A263133 的成员。"
         }
       },
+      "review": {
+        "boundary_cases": "OFFSET and the COMMENTS index range include zero. The constant coefficient one and binomial(3,0)=1 agree at zero, with the same natural index convention in Lean.",
+        "correspondence": {
+          "conclusion": "A normalized integer solution exists, and its coefficient in every natural degree has the same remainder modulo two as binomial(4n+3,n), for every normalized solution.",
+          "correspondence": "PowerSeries ℤ represents the ordinary series. rescale (-1), integer remainder, and Nat.choose implement reflection, congruence, and the binomial coefficient.",
+          "definitions": "Use integer formal power series with the equation in FORMULA (1.a) after clearing four. Reflection multiplies degree-k coefficients by (−1)^k.",
+          "hypotheses": "The series has constant coefficient one and satisfies the cleared equation. The index ranges over ℕ, and the indeterminate is formal.",
+          "reviewer": "site-review-OQ2swrMbaqxmWFAM6-BzM8BLSrOjr-vMNJrDUn0jCsQ",
+          "scope": "The submission registers the single COMMENTS conjecture. Existence makes the source definition nonvacuous, and the pinned uniqueness theorem identifies the series named by OEIS.",
+          "source_statement": "OEIS A369083 COMMENTS line 200 asks for the parity congruence at every n ≥ 0 for the ordinary series in FORMULA (1.a)."
+        },
+        "dependencies": "The frozen target imports Mathlib. The candidate proof pins TrureTuring and invokes generating_equation, generating_unique, and hanna_conjecture from ReflectedQuadraticQuarterParity.",
+        "domains": "The coefficients and remainders lie in ℤ, the coefficient index and binomial arguments lie in ℕ, and the binomial value is cast to ℤ before taking the remainder.",
+        "evidence": {
+          "audit_sha256": "2618bb5792e61a9e37617318475cc75d17bb618cfdb47e31d1ecdd71ead45f71",
+          "owner_pull_request": 1,
+          "proposal_sha256": "674b637922324b8640b8d168782d3f587ab5971c880773c275367ed945117739"
+        },
+        "nonvacuity": "Existence is a separate conjunct. The pinned generating_equation supplies an admissible generatingSeries, so the parity implication has a concrete instance.",
+        "preparer": "site-publication-b2f560eaccbeb649b83a624264b3d4bfa968f37d",
+        "reviewer": "site-review-OQ2swrMbaqxmWFAM6-BzM8BLSrOjr-vMNJrDUn0jCsQ",
+        "source_sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc",
+        "target_digest": "72ec18a38a28cdf9c591420cfe094a2eec3dd456c723b5d2e43b712fe8c3ee6e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b2f560eaccbeb649b83a624264b3d4bfa968f37d",
         "sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72ec18a38a28cdf9c591420cfe094a2eec3dd456c723b5d2e43b712fe8c3ee6e"
     }
   }
