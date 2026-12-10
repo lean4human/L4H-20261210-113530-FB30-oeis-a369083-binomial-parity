@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113530-FB30-oeis-a369083-binomial-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A369083, defined by\n$$\nA(x)=1+\\frac{x}{4}\\bigl(5A(x)^2-A(-x)^2\\bigr).\n$$\nProve Hanna’s conjecture that\n$$\na(n)\\equiv \\binom{4n+3}{n}\\pmod{2}\\qquad\\text{for every }n\\ge 0.\n$$",
+          "title": "Hanna’s binomial parity conjecture for OEIS A369083",
+          "value": "The conjecture identifies all odd coefficients of a nonlinear generating series with the indices in OEIS A263133, determined by the parity of $\\binom{4n+3}{n}$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A369083 的普通生成函数，由下式定义。\n$$\nA(x)=1+\\frac{x}{4}\\bigl(5A(x)^2-A(-x)^2\\bigr).\n$$\n证明 Hanna 的猜想，即对每个 $n\\ge 0$，都有\n$$\na(n)\\equiv \\binom{4n+3}{n}\\pmod{2}.\n$$",
+          "title": "Hanna 的 OEIS A369083 二项式系数奇偶性猜想",
+          "value": "这条猜想用二项式系数 $\\binom{4n+3}{n}$ 的奇偶性刻画非线性生成函数的全部奇系数，其下标恰为 OEIS A263133 的成员。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A369083, COMMENTS, the sole paragraph beginning “Conjecture: a(n) == binomial(4*n+3,n) (mod 2) for n >= 0”. See the entry title and FORMULA (1.a) for the defining equation, OFFSET for the initial index, and AUTHOR for the attribution and entry date.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A369083. The cited TrureTuring formalization constructs the integer series, identifies it as the unique normalized solution, and proves the congruence at every natural index.",
+        "revision": "b2f560eaccbeb649b83a624264b3d4bfa968f37d",
+        "sha256": "944660ca2660d4160ec694e0b8288c1555e30147e70b95da57351a1a5f98adcc"
+      },
+      "state": "preparing",
+      "target_digest": "72ec18a38a28cdf9c591420cfe094a2eec3dd456c723b5d2e43b712fe8c3ee6e"
+    }
+  }
 }
